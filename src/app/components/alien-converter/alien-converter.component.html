@@ -1,0 +1,82 @@
+<div class="container">
+  <div class="header">
+    <div class="header-title">
+      <span class="sparkle">✨</span>
+      <h1>Alien Numeral Converter</h1>
+      <span class="sparkle">✨</span>
+    </div>
+    <p class="subtitle">แปลงเลขมนุษย์ต่างดาวให้เป็นตัวเลขปกติ</p>
+  </div>
+
+  <div class="converter-card">
+    <div class="input-grid">
+      <div class="input-group">
+        <label>Alien Numeral</label>
+        <input
+          type="text"
+          [(ngModel)]="input"
+          (ngModelChange)="onInputChange()"
+          (keypress)="onKeyPress($event)"
+          placeholder="เช่น RCRZCAB"
+          class="input-field"
+        />
+      </div>
+
+      <div class="input-group">
+        <label>ตัวเลข</label>
+        <div class="result-field">
+          {{ result !== null ? result.toLocaleString('th-TH') : '-' }}
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="error" class="error-message">⚠️ {{ error }}</div>
+
+    <button (click)="handleConvert()" class="convert-button">
+      <span class="button-icon">🧮</span>
+      แปลง
+      <span class="button-arrow">→</span>
+    </button>
+  </div>
+
+  <div class="symbols-card">
+    <h2>📋 สัญลักษณ์และค่า</h2>
+    <div class="symbols-grid">
+      <div *ngFor="let entry of symbolEntries" class="symbol-item">
+        <div class="symbol">{{ entry[0] }}</div>
+        <div class="value">{{ entry[1] }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="examples-card">
+    <h2>💡 ตัวอย่าง</h2>
+    <div class="examples-grid">
+      <button
+        *ngFor="let ex of examples"
+        (click)="handleExampleClick(ex.input)"
+        class="example-button"
+        [title]="ex.description"
+      >
+        <span class="example-input">{{ ex.input }}</span>
+        <span class="arrow">→</span>
+        <span class="example-result">{{ ex.result }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="history.length > 0" class="history-card">
+    <h2>📜 ประวัติการแปลง</h2>
+    <div class="history-list">
+      <div
+        *ngFor="let item of history; let i = index"
+        class="history-item"
+        [class.fade-in]="i === 0"
+      >
+        <span class="history-input">{{ item.input }}</span>
+        <span class="arrow">→</span>
+        <span class="history-result">{{ item.result.toLocaleString('th-TH') }}</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,11 +1,13 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { AlienConverterComponent } from './components/alien-converter/alien-converter.component';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [AlienConverterComponent],
+  template: '<app-alien-converter></app-alien-converter>',
+  styles: [],
 })
 export class App {
-  protected readonly title = signal('alien-numeral-converter');
+  title = 'alien-numeral-converter';
 }
